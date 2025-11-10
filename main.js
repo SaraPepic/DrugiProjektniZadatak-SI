@@ -1,4 +1,4 @@
-// ===== Dinamički podaci (galerija) =====
+
 const items = [
   {
     title: "Čokoladna torta",
@@ -22,7 +22,6 @@ const items = [
   },
 ];
 
-// ===== Render kartica =====
 const wrap = document.getElementById("cardsWrap");
 function renderCards(list) {
   if (!wrap) return;
@@ -42,8 +41,6 @@ function renderCards(list) {
   `).join("");
 }
 renderCards(items);
-
-// ===== Filter pretrage =====
 const searchInput = document.getElementById("searchInput");
 if (searchInput) {
   searchInput.addEventListener("input", (e) => {
@@ -55,7 +52,7 @@ if (searchInput) {
   });
 }
 
-// ===== Modal – detalji =====
+
 window.openDetails = function (i) {
   const it = items[i];
   const modalHtml = `
@@ -80,7 +77,7 @@ window.openDetails = function (i) {
   new bootstrap.Modal(modalEl).show();
 };
 
-// ===== Validacija forme + toast =====
+
 (() => {
   const form = document.getElementById("contactForm");
   if (!form) return;
@@ -102,7 +99,8 @@ window.openDetails = function (i) {
     form.classList.add("was-validated");
   });
 
-  // “pogrešno dugme”
+
   const wrong = document.getElementById("pogresnoBtn");
   wrong?.addEventListener("click", () => alert("Kliknuli ste pogrešno dugme!"));
 })();
+
